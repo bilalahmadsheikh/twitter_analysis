@@ -40,3 +40,9 @@ After running §7, call `analyze_feedback(input("Enter student feedback: "))` in
 * *`CUDA not available` / "none (running on CPU)"* – GPU not enabled; the notebook still works, just slower.
 * *Model download errors* – internet is off (Kaggle) or Hugging Face is rate-limiting; turn internet on and re-run.
 * Results vary slightly between runs on GPT-2 sampling only where the seed does not fix it (GPU kernels); BERT numbers are deterministic.
+
+## Results already produced
+`nlp_lab/results/` holds the outputs of a full GPU run (T4): the executed notebook, datasets, figures,
+`REPORT.md` / `REPORT.docx`. `dashboard.png` there is a layout-fixed re-render of the run's numbers;
+`gpt2_experiments.csv`, `gpt2_failure_log.csv`, `hybrid_verified_responses.csv` etc. were written on the machine that ran
+the notebook and are not in this folder (their content is visible in the executed notebook's outputs).

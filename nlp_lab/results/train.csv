@@ -1,0 +1,108 @@
+id,feedback,actual_sentiment,topic,tokens,n_words
+134,Lectures are well organised and the instructor uses real examples that make difficult topics easy to follow.,Positive,Teaching quality,lectures organised instructor uses real examples make difficult topics easy follow,17
+25,The lectures are interesting,Positive,Teaching quality,lectures interesting,4
+146,Study spaces are dirty and the noise makes it impossible to concentrate.,Negative,Learning environment,study spaces dirty noise makes impossible concentrate,12
+92,The reading materials are not available and the slides are incomplete.,Negative,Course content,reading materials not available slides incomplete,11
+40,Faculty members are often late and sometimes cancel classes without notice.,Negative,Faculty performance,faculty members late cancel classes notice,11
+53,Equipment quality in the lab is mixed.,Neutral,Laboratory facilities,equipment quality lab mixed,7
+125,"The assignments are manageable, neither easy nor difficult.",Neutral,Course content,assignments manageable neither easy nor difficult,8
+128,I have mixed feelings about the teaching style this semester.,Neutral,Teaching quality,mixed feelings teaching style semester,10
+79,"The instructor breaks down complex algorithms step by step, brilliant teaching!",Positive,Teaching quality,instructor breaks complex algorithms step step brilliant teaching,11
+45,"Teaching quality is disappointing, I cannot follow most of the classes.",Negative,Teaching quality,teaching quality disappointing cannot follow classes,11
+124,"I am happy with the laboratory facilities, everything we need is available.",Positive,Laboratory facilities,happy laboratory facilities need available,12
+110,The laboratory computers keep crashing and the software licences have expired.,Negative,Laboratory facilities,laboratory computers crashing software licences expired,11
+75,"The laboratory is average, it has what we need but nothing more.",Neutral,Laboratory facilities,laboratory average need nothing more,12
+44,"The teaching is average, neither impressive nor terrible.",Neutral,Teaching quality,teaching average neither impressive nor terrible,8
+102,Our supervisor is hard to reach and gives very little guidance.,Negative,Faculty performance,supervisor hard reach gives very little guidance,11
+15,Teaching quality is acceptable but could be better in places.,Neutral,Teaching quality,teaching quality acceptable better places,10
+32,The lessons are badly organised and often end without any summary.,Negative,Teaching quality,lessons badly organised end summary,11
+10,"This course is a waste of time, I learned almost nothing new.",Negative,Course content,course waste time learned nothing new,12
+17,"The course content is relevant, up to date and well structured.",Positive,Course content,course content relevant date structured,11
+4,The syllabus is overloaded and there is too much theory with no practice.,Negative,Course content,syllabus overloaded too theory practice,13
+132,"Faculty performance is poor, the grading is inconsistent and unfair.",Negative,Faculty performance,faculty performance poor grading inconsistent unfair,10
+28,The learning environment is stressful and there is no support for struggling students.,Negative,Learning environment,learning environment stressful support struggling,13
+103,Interesting assignments and a good balance between theory and practice.,Positive,Course content,interesting assignments good balance theory practice,10
+120,"The workload is reasonable, not too light and not too heavy.",Neutral,Course content,workload reasonable not too light not too heavy,11
+21,I am impressed by how dedicated the faculty is to student success.,Positive,Faculty performance,impressed dedicated faculty success,12
+66,The faculty performance is average.,Neutral,Faculty performance,faculty performance average,5
+60,The AI laboratory has outdated computers and students cannot complete practical assignments.,Negative,Laboratory facilities,laboratory outdated computers cannot complete practical assignments,12
+126,"The learning environment is not inclusive, some students are ignored.",Negative,Learning environment,learning environment not inclusive ignored,10
+52,There is no proper air conditioning and classes are unbearable in summer.,Negative,Learning environment,proper air conditioning classes unbearable summer,12
+6,The professor is rarely available and never replies to emails.,Negative,Faculty performance,professor rarely available never replies emails,10
+23,"Excellent mentoring from the teaching staff, they go the extra mile to help us.",Positive,Faculty performance,excellent mentoring teaching staff extra mile help,14
+108,"I love how the lecturer encourages questions during class, it really helps me learn.",Positive,Teaching quality,love lecturer encourages questions class really helps learn,14
+100,"The teaching methods are modern and effective, I understand much more than in previous semesters.",Positive,Teaching quality,teaching methods modern effective understand more previous semesters,15
+141,This course has taught me valuable skills I can use in my career.,Positive,Course content,course taught valuable skills use career,13
+91,"Great study spaces, plenty of natural light and good Wi-Fi.",Positive,Learning environment,great study spaces plenty natural light good wi-fi,10
+144,"The lectures are fine, they cover the basics.",Neutral,Teaching quality,lectures fine cover basics,8
+61,The instructor does not explain concepts properly,Negative,Teaching quality,instructor does not explain concepts properly,7
+31,The lecturer is neither very good nor very bad.,Neutral,Teaching quality,lecturer neither very good nor very bad,9
+111,The teacher explains very well,Positive,Teaching quality,teacher explains very,5
+131,The lab environment needs improvement,Negative,Laboratory facilities,lab environment needs improvement,5
+101,Some lectures were clear while others were hard to follow.,Neutral,Teaching quality,lectures clear hard follow,10
+12,The explanations are confusing and the examples are irrelevant.,Negative,Teaching quality,explanations confusing examples irrelevant,9
+9,"Lab access hours are reasonable, although the software versions are a bit old.",Neutral,Laboratory facilities,lab access hours reasonable software versions bit old,13
+113,"The online platform is acceptable, it has some good and some bad features.",Neutral,Learning environment,online platform acceptable good bad features,13
+42,"The syllabus is standard, similar to other universities.",Neutral,Course content,syllabus standard similar universities,8
+67,"The library is quiet and well stocked, perfect for studying.",Positive,Learning environment,library quiet stocked perfect studying,10
+63,"The faculty is knowledgeable, approachable and genuinely cares about students.",Positive,Faculty performance,faculty knowledgeable approachable genuinely cares,10
+147,The instructor ignores student questions and moves on to the next topic.,Negative,Teaching quality,instructor ignores questions moves topic,12
+48,Great professor. always helpful!,Positive,Faculty performance,great professor helpful,4
+105,Classes start on time and the lecturer makes every session worthwhile.,Positive,Teaching quality,classes start time lecturer makes session worthwhile,11
+94,The teacher explains concepts very clearly,Positive,Teaching quality,teacher explains concepts very clearly,6
+83,Some teachers are rude and discourage students from asking questions.,Negative,Faculty performance,teachers rude discourage asking questions,10
+85,The course content is outdated and does not match current industry needs.,Negative,Course content,course content outdated does not match current industry needs,12
+38,The professor is highly professional and treats every student with respect.,Positive,Faculty performance,professor highly professional treats respect,11
+27,"The library is adequate, sometimes busy and sometimes quiet.",Neutral,Learning environment,library adequate busy quiet,9
+76,"The topics are repeated from previous courses, very boring.",Negative,Course content,topics repeated previous courses very boring,9
+78,"Excellent lab facilities, each student gets a working machine.",Positive,Laboratory facilities,excellent lab facilities gets working machine,9
+11,The campus environment is average.,Neutral,Learning environment,campus environment average,5
+30,"Marks are returned on time with useful comments, great performance by the instructor.",Positive,Faculty performance,marks returned time useful comments great performance instructor,13
+33,"The lab is open during the day, I have no complaints and no praise.",Neutral,Laboratory facilities,lab open day complaints praise,14
+5,"Fantastic course, the topics build on each other in a logical way.",Positive,Course content,fantastic course topics build logical way,12
+90,"I really like the practical projects, they connect theory with real applications.",Positive,Course content,really like practical projects connect theory real applications,12
+148,The classrooms are comfortable and the learning environment is very motivating.,Positive,Learning environment,classrooms comfortable learning environment very motivating,11
+20,SOME PROFESSORS ARE HELPFUL AND SOME ARE NOT.,Neutral,Faculty performance,professors helpful not,8
+98,I really enjoy the AI lectures,Positive,Teaching quality,really enjoy lectures,6
+135,"The laboratory is clean, spacious and has reliable internet.",Positive,Laboratory facilities,laboratory clean spacious reliable internet,9
+121,"The instructors are okay, they do their job without going beyond it.",Neutral,Faculty performance,instructors okay job going,12
+22,The practical sessions are very useful,Positive,Course content,practical sessions very useful,6
+119,The lab is overcrowded and the air conditioning does not work.,Negative,Laboratory facilities,lab overcrowded air conditioning does not work,11
+123,"I found the course acceptable, I expected a bit more depth.",Neutral,Course content,course acceptable expected bit more depth,11
+41,The teaching quality is excellent,Positive,Teaching quality,teaching quality excellent,5
+62,Our professor responds to emails quickly and gives detailed feedback on assignments.,Positive,Faculty performance,professor responds emails quickly gives detailed assignments,12
+127,The laboratory environment is poor,Negative,Laboratory facilities,laboratory environment poor,5
+71,Wi-Fi works in some buildings but not in others.,Neutral,Learning environment,wi-fi works buildings not,9
+142,The course content is neither good nor bad,Neutral,Course content,course content neither good nor bad,8
+109,Some lab computers work fine while others are slow.,Neutral,Laboratory facilities,lab computers work fine slow,9
+8,The lecturer explains everything very clearly,Positive,Teaching quality,lecturer explains very clearly,6
+35,"The teaching assistants are acceptable, sometimes helpful and sometimes not.",Neutral,Faculty performance,teaching assistants acceptable helpful not,10
+14,The lecturer reads directly from the slides and never explains anything.,Negative,Teaching quality,lecturer reads directly slides never explains,11
+55,"The course is okay, nothing special",Neutral,Course content,course okay nothing special,6
+112,Lab sessions are well equipped and we can finish our experiments on time.,Positive,Laboratory facilities,lab sessions equipped finish experiments time,13
+139,The laboratory computers are extremely slow,Negative,Laboratory facilities,laboratory computers extremely slow,6
+16,The lab internet connection is terrible and downloads fail all the time.,Negative,Laboratory facilities,lab internet connection terrible downloads fail time,12
+122,Students are facing big problems in the AI lab because the GPUs are unavailable.,Negative,Laboratory facilities,facing big problems lab gpus unavailable,14
+36,The campus feels unsafe at night and poorly lit.,Negative,Learning environment,campus feels unsafe night poorly lit,9
+140,"The course content is fine, it covers what is expected.",Neutral,Course content,course content fine covers expected,10
+54,The teaching quality in this department is outstanding and very engaging.,Positive,Teaching quality,teaching quality department outstanding very engaging,11
+116,"Very disappointed with the laboratory, it is dirty and poorly maintained.",Negative,Laboratory facilities,very disappointed laboratory dirty poorly maintained,11
+137,The Wi-Fi on campus is unreliable and the online portal often crashes.,Negative,Learning environment,wi-fi campus unreliable online portal crashes,12
+56,"The laboratory setup is okay, it does the job.",Neutral,Laboratory facilities,laboratory setup okay does job,9
+7,The lab facilities are acceptable for now.,Neutral,Laboratory facilities,lab facilities acceptable,7
+50,"The classrooms are okay, they are fairly standard.",Neutral,Learning environment,classrooms okay fairly standard,8
+88,"Very satisfied with the quality of teaching, the lessons are clear and well paced.",Positive,Teaching quality,very satisfied quality teaching lessons clear paced,14
+2,"The classes are okay, nothing special.",Neutral,Teaching quality,classes okay nothing special,6
+1,The course material is clear and the reading list is excellent.,Positive,Course content,course material clear reading list excellent,11
+118,The course materials are confusing and full of mistakes.,Negative,Course content,course materials confusing mistakes,9
+145,The syllabus covers exactly the topics we need for industry.,Positive,Course content,syllabus covers exactly topics need industry,10
+13,The teaching assistants do not know the material and cannot answer our questions.,Negative,Faculty performance,teaching assistants not know material cannot answer questions,13
+107,"The classrooms are overcrowded, noisy and uncomfortable.",Negative,Learning environment,classrooms overcrowded noisy uncomfortable,7
+130,The library is too noisy? cannot study,Negative,Learning environment,library too noisy cannot study,7
+37,"The new lab computers run smoothly, great improvement!",Positive,Laboratory facilities,new lab computers run smoothly great improvement,8
+86,Assignment feedback takes weeks and is usually only a mark with no comments.,Negative,Faculty performance,assignment takes weeks usually mark comments,13
+97,"Poor teaching methods, the lectures feel like a waste of time.",Negative,Teaching quality,poor teaching methods lectures feel like waste time,11
+96,The lectures are boring and the teaching style is outdated.,Negative,Teaching quality,lectures boring teaching style outdated,10
+65,"I feel welcome and supported on campus, the atmosphere is great.",Positive,Learning environment,feel welcome supported campus atmosphere great,11
+87,"The atmosphere on campus is fine, nothing stands out.",Neutral,Learning environment,atmosphere campus fine nothing stands,9
+39,"Great explanations and helpful slides, the classes are never boring.",Positive,Teaching quality,great explanations helpful slides classes never boring,10

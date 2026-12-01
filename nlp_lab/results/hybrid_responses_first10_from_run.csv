@@ -1,0 +1,11 @@
+feedback,bert_sentiment,confidence,response,source,all_passed
+The course is average,Neutral,0.563,The department should consider making the course more accessible and accessible to all students.,gpt2,True
+There are not enough computers in the lab so we have to share and wait.,Neutral,0.44,The university should consider making the lab internet available at no cost to students.,gpt2,True
+The lab needs better equipment,Negative,0.413,The university should look into the equipment used for the lab.,gpt2,True
+The faculty members are very supportive and always available during office hours.,Positive,0.534,Thank you for this encouraging feedback. The department could share it with the staff involved in faculty performance and consider conti...,fallback_template,True
+Faculty response times vary from one teacher to another.,Neutral,0.364,Thank you for the feedback. The department could gather more specific comments about teaching quality to understand what would make the ...,fallback_template,True
+"The staff are fine, I have no strong opinion about them.",Neutral,0.625,Thank you for the feedback. The department could gather more specific comments about faculty performance to understand what would make t...,fallback_template,True
+The library closes too early and there are never enough seats.,Negative,0.514,Thank you for raising this concern. The university could review the issue described in learning environment and consider ways to improve...,fallback_template,True
+Some topics were interesting but others were too basic.,Neutral,0.614,The department should consider making the lab internet available at no cost to students.,gpt2,True
+The instructor is unprofessional and shows no interest in student progress.,Negative,0.544,Thank you for raising this concern. The university could review the issue described in teaching quality and consider ways to improve it.,fallback_template,True
+Equipment in the electronics lab is broken and nobody repairs it.,Negative,0.658,The professor should investigate the fact that students are missing equipment and make a report to the instructor.,gpt2,True

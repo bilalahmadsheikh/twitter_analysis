@@ -1,0 +1,28 @@
+feedback,actual_sentiment,prediction,stars,confidence,correct
+The course is average,Neutral,Neutral,3,0.563,True
+There are not enough computers in the lab so we have to share and wait.,Negative,Neutral,3,0.44,False
+The lab needs better equipment,Negative,Negative,2,0.413,True
+The faculty members are very supportive and always available during office hours.,Positive,Positive,5,0.534,True
+Faculty response times vary from one teacher to another.,Neutral,Neutral,3,0.364,True
+"The staff are fine, I have no strong opinion about them.",Neutral,Neutral,3,0.625,True
+The library closes too early and there are never enough seats.,Negative,Negative,2,0.514,True
+Some topics were interesting but others were too basic.,Neutral,Neutral,3,0.614,True
+The instructor is unprofessional and shows no interest in student progress.,Negative,Negative,1,0.544,True
+Equipment in the electronics lab is broken and nobody repairs it.,Negative,Negative,1,0.658,True
+Teaching assistants are friendly and very helpful with project guidance.,Positive,Positive,5,0.575,True
+Assignments are unrelated to what is taught in lectures.,Negative,Neutral,3,0.442,False
+"The material is okay, although some parts could be updated.",Neutral,Neutral,3,0.757,True
+The lab equipment is up to date and always working well.,Positive,Positive,5,0.516,True
+The professor is neither supportive nor unsupportive.,Neutral,Negative,1,0.454,False
+The learning environment is neither motivating nor discouraging.,Neutral,Negative,2,0.499,False
+The learning environment encourages creativity and teamwork.,Positive,Positive,4,0.489,True
+The online learning platform is easy to use and always available.,Positive,Positive,5,0.572,True
+The curriculum is modern and the examples are very useful.,Positive,Positive,4,0.468,True
+"I enjoy studying here, the community is inclusive and respectful.",Positive,Positive,5,0.567,True
+The workload is unreasonable and the content is badly structured.,Negative,Negative,2,0.527,True
+Classes are too fast and the instructor does not check whether students understand.,Negative,Negative,2,0.489,True
+The lab computers are very slow,Negative,Negative,2,0.481,True
+"Students collaborate well and the campus has a positive, friendly culture.",Positive,Positive,4,0.494,True
+The lab is SLOW and the computers freeze!,Negative,Negative,2,0.429,True
+"The AI laboratory has modern computers and fast GPUs, which is amazing.",Positive,Positive,5,0.758,True
+The lab technicians are helpful and the software is installed correctly.,Positive,Positive,4,0.471,True

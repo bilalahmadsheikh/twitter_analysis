@@ -1,0 +1,28 @@
+id,feedback,actual_sentiment,topic,tokens,n_words
+3,The course is average,Neutral,Course content,course average,4
+19,There are not enough computers in the lab so we have to share and wait.,Negative,Laboratory facilities,not enough computers lab share wait,15
+77,The lab needs better equipment,Negative,Laboratory facilities,lab needs better equipment,5
+64,The faculty members are very supportive and always available during office hours.,Positive,Faculty performance,faculty members very supportive available office hours,12
+89,Faculty response times vary from one teacher to another.,Neutral,Faculty performance,faculty response times vary teacher,9
+29,"The staff are fine, I have no strong opinion about them.",Neutral,Faculty performance,staff fine strong opinion,11
+149,The library closes too early and there are never enough seats.,Negative,Learning environment,library closes too early never enough seats,11
+43,Some topics were interesting but others were too basic.,Neutral,Course content,topics interesting too basic,9
+72,The instructor is unprofessional and shows no interest in student progress.,Negative,Faculty performance,instructor unprofessional shows progress,11
+129,Equipment in the electronics lab is broken and nobody repairs it.,Negative,Laboratory facilities,equipment electronics lab broken repairs,11
+57,Teaching assistants are friendly and very helpful with project guidance.,Positive,Faculty performance,teaching assistants friendly very helpful project guidance,10
+84,Assignments are unrelated to what is taught in lectures.,Negative,Course content,assignments unrelated taught lectures,9
+95,"The material is okay, although some parts could be updated.",Neutral,Course content,material okay parts updated,10
+69,The lab equipment is up to date and always working well.,Positive,Laboratory facilities,lab equipment date working,11
+59,The professor is neither supportive nor unsupportive.,Neutral,Faculty performance,professor neither supportive nor unsupportive,7
+106,The learning environment is neither motivating nor discouraging.,Neutral,Learning environment,learning environment neither motivating nor discouraging,8
+73,The learning environment encourages creativity and teamwork.,Positive,Learning environment,learning environment encourages creativity teamwork,7
+70,The online learning platform is easy to use and always available.,Positive,Learning environment,online learning platform easy use available,11
+49,The curriculum is modern and the examples are very useful.,Positive,Course content,curriculum modern examples very useful,10
+138,"I enjoy studying here, the community is inclusive and respectful.",Positive,Learning environment,enjoy studying community inclusive respectful,10
+46,The workload is unreasonable and the content is badly structured.,Negative,Course content,workload unreasonable content badly structured,10
+34,Classes are too fast and the instructor does not check whether students understand.,Negative,Teaching quality,classes too fast instructor does not check understand,13
+99,The lab computers are very slow,Negative,Laboratory facilities,lab computers very slow,6
+51,"Students collaborate well and the campus has a positive, friendly culture.",Positive,Learning environment,collaborate campus positive friendly culture,11
+133,The lab is SLOW and the computers freeze!,Negative,Laboratory facilities,lab slow computers freeze,8
+114,"The AI laboratory has modern computers and fast GPUs, which is amazing.",Positive,Laboratory facilities,laboratory modern computers fast gpus amazing,12
+82,The lab technicians are helpful and the software is installed correctly.,Positive,Laboratory facilities,lab technicians helpful software installed correctly,11
