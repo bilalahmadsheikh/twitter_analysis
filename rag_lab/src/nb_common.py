@@ -16,7 +16,7 @@ def docs_source(include_injection):
 
 
 INSTALL = r'''import subprocess, sys
-r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faiss-cpu", "pypdf", "reportlab", "sentence-transformers"],
+r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faiss-cpu", "pypdf", "reportlab", "sentence-transformers", "bitsandbytes>=0.46.1"],
                    capture_output=True, text=True)
 print("pip exit code:", r.returncode)
 print(r.stderr[-300:])'''
