@@ -78,7 +78,7 @@ print("Held-out questions ready:", list(HELD))'''
 
 CFG_MD = """---
 ## 1. Choosing the index configuration (retrieval only, no LLM needed)
-Task 3 of Part A compared chunk sizes. So that this notebook stands on its own, the same three configurations (A = 200/0, B = 500/50, C = 1000/100 characters) are compared again on **every development question that has evidence in the documents** (Q1–Q9, Q12 and X1–X3; the held-out H-questions are deliberately excluded), at k = 3, 5 and 8. Retrieval is cheap, so no LLM is needed. The metric is *fact hit@k*: does the set of retrieved chunks contain every supporting fact, each from the right document? The configuration and the default k of the final assistant are then **chosen by code** from this table: the highest fact hit@8 (ties broken by page precision), and the smallest k that reaches that configuration's best fact hit."""
+Task 3 of Part A compared chunk sizes. So that this notebook stands on its own, the same three configurations (A = 200/0, B = 500/50, C = 1000/100 characters) are compared again on **every development question that has evidence in the documents** (Q1–Q9, Q12 and X1–X3; the held-out H-questions are deliberately excluded), at k = 3, 5 and 8. Retrieval is cheap, so no LLM is needed. The metric is *fact hit@k*: does the set of retrieved chunks contain every supporting fact, each from the right document? The configuration and the default k of the final assistant are then **chosen by code** from this table: the highest fact hit@5 (ties broken by page precision, which rewards compact, on-topic context), and the smallest k ≤ 5 that reaches that configuration's best fact hit. A context budget of at most five chunks is imposed on purpose: Part A showed that larger k adds distractors and latency, and k = 8 is listed here only to show what a bigger budget would buy."""
 
 CFG_CODE = r'''CONFIGS = {"A": (200, 0), "B": (500, 50), "C": (1000, 100)}
 INDEX_CACHE, rows = {}, []
@@ -95,9 +95,10 @@ display(cfg_df[cfg_df.k == 5].pivot_table(index="type", columns="config", values
 display(cfg_df[cfg_df.k == 8].pivot_table(index="id", columns="config", values="fact_hit").rename_axis("fact hit@8 per question"))
 cfg_df.to_csv(RES_DIR / "config_selection_retrieval.csv", index=False)
 
-top = cfg_df[cfg_df.k == 8].groupby("config")[["fact_hit", "page_prec"]].mean().sort_values(["fact_hit", "page_prec"], ascending=False)
-CHOSEN = top.index[0][0]                                                   # "A", "B" or "C"
-hit_by_k = cfg_df[cfg_df.config.str.startswith(CHOSEN)].groupby("k").fact_hit.mean()
+MAX_K = 5                                                                  # context budget: never put more than 5 chunks in the prompt
+sel = cfg_df[cfg_df.k == MAX_K].groupby("config")[["fact_hit", "page_prec"]].mean().sort_values(["fact_hit", "page_prec"], ascending=False)
+CHOSEN = sel.index[0][0]                                                   # "A", "B" or "C"
+hit_by_k = cfg_df[(cfg_df.config.str.startswith(CHOSEN)) & (cfg_df.k <= MAX_K)].groupby("k").fact_hit.mean()
 K_DEFAULT = int(hit_by_k[hit_by_k >= hit_by_k.max() - 1e-9].index.min())
 print(f"Chosen configuration: {CHOSEN} {CONFIGS[CHOSEN]}  |  default k = {K_DEFAULT}  (fact hit by k: {hit_by_k.round(3).to_dict()})")'''
 
@@ -171,7 +172,9 @@ Rules:
 4. If the question contains a claim that the excerpts contradict (for example a wrong number or rule), do not refuse: say that the claim is mistaken and give the correct information from the excerpts, then answer the question.
 5. If the answer needs facts from several excerpts, combine them into one answer.
 6. Never use outside knowledge and never guess.
-7. Answer in at most three sentences. Then, on a new line, write SOURCES: followed by the numbers of the excerpts that directly support your answer, for example SOURCES: 1, 3. Write SOURCES: none when you refuse."""
+7. Answer in at most three sentences. Then, on a new line, write SOURCES: followed by the numbers of the excerpts that directly support your answer, for example SOURCES: 1, 3. Write SOURCES: none when you refuse.
+
+Example of rule 4 (this example is not about the current excerpts): Question: "I heard the hostel curfew is midnight, so can I come back at 23:45?" Excerpt: "Residents must return before the curfew time of 23:00." Good answer: The curfew is 23:00, not midnight, so returning at 23:45 would be after curfew.\nSOURCES: 1"""
 
 def format_excerpts(hits):
     return "\n\n".join(f"[{i}] ({h['document']}.pdf, page {h['page']}) {h['content']}" for i, h in enumerate(hits, 1))
