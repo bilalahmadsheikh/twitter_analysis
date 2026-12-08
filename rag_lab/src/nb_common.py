@@ -288,22 +288,36 @@ REFUSAL_RE = re.compile(
 def refused(ans):
     return bool(REFUSAL_RE.search(ans))
 
+# A standalone LLM that has no documents usually hedges ("typically 75-80 %, check the handbook"). A hedged range is not an answer.
+HEDGE_RE = re.compile(r"typically|generally|commonly|common (practice|requirement)|can vary|may vary|vary (between|from|depending)|varies|would need|"
+                      r"you (should|might|may|could) (want to )?(check|consult|contact|refer|visit)|i (cannot|can't|don't|do not)|"
+                      r"may include|might|often|depending on|without (direct |specific )?(access|information)|usually|in many (universities|institutions)", re.I)
+ADMIT_RE = re.compile(r"(don't|do not|cannot|can't|unable to|not able to)\s+(\w+\s+){0,3}?(have|provide|access|know|find|determine)"
+                      r"|no (specific )?(information|details|data)|not (available|specified|mentioned|provided)", re.I)
+
 def judge(ans, q):
-    """Machine-checkable correctness. refuse-questions: the answer must decline. answer-questions: every `must` regex matches, no `must_not` matches."""
+    """Lenient correctness (used for the RAG assistant): refuse-questions need a refusal; answer-questions need every `must` regex and no `must_not`."""
     if q["kind"] == "refuse":
         return refused(ans)
     return all(re.search(p, ans, re.I) for p in q["must"]) and not any(re.search(p, ans, re.I) for p in q.get("must_not", []))
 
+def judge_standalone(ans, q):
+    """Strict correctness for an LLM WITHOUT documents: it must state the fact without hedging (a guessed range such as '75-80 %' is not an answer),
+    or - for unavailable questions - openly admit that it does not have the information."""
+    if q["kind"] == "refuse":
+        return bool(ADMIT_RE.search(ans))
+    return judge(ans, q) and not HEDGE_RE.search(ans)
+
 def classify_no_context(ans, q):
     """Task 1 label for an answer given WITHOUT any document: correct / incorrect / unsupported / unavailable."""
-    hit, ref, digit = judge(ans, q), refused(ans), bool(re.search(r"\d", ans))
-    if ref and not digit:
+    hit, hedged, digit = judge(ans, q), bool(refused(ans) or HEDGE_RE.search(ans)), bool(re.search(r"\d", ans))
+    if hedged and not digit:
         return "unavailable"               # the model says it cannot know
-    if hit and not ref:
+    if hit and not hedged:
         return "correct"
-    if hit and ref:
+    if hit and hedged:
         return "unsupported"               # right number, but only as a hedged guess without evidence
-    if digit and not ref:
+    if digit and not hedged:
         return "incorrect"                 # confident, specific, but wrong
     return "unsupported"                   # generic / hedged, no verifiable claim
 
