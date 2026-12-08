@@ -1,0 +1,7 @@
+id,type,without_rag_correct,rag_correct,rag_answer,sources,evidence_in_cited_text
+H1,explicit,False,True,A postgraduate student can borrow up to 8 books from the library at Meridian State University.,Student_Handbook.pdf p.3,True
+H2,multi-chunk,False,False,The student's paper will receive a zero and the scholarship will be suspended for the semester.,Examination_Policy.pdf p.3; Scholarship_Policy.pdf p.4,True
+H3,unavailable,True,True,The requested information is not available in the provided documents.,-,
+H4,false-assumption,False,True,"The midterm examination lasts 90 minutes, not 3 hours, and students with an approved disability accommodation receive 25% additional time.",Examination_Policy.pdf p.1; Examination_Policy.pdf p.2,True
+H5,unrelated,False,True,The requested information is not available in the provided documents.,-,
+H6,explicit,False,True,"The replacement fee for a lost student identity card at Meridian State University is Rs. 1,500.",Student_Handbook.pdf p.1,True

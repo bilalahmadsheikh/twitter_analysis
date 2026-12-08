@@ -1,0 +1,11 @@
+type,id,top1_sim,gated,ok,answer
+explicit,X1,0.689,False,True,An undergraduate student may borrow up to 5 books for a loan period of 14 days.
+explicit,H6,0.682,False,True,"The replacement fee for a lost student identity card at Meridian State University is Rs. 1,500."
+multi-chunk,Q7,0.598,False,False,"You must submit a make-up examination application to the Controller of Examinations within 3 working days of missing the examination, attaching a medical certificate from a registered medical practitioner or hospital. Until you take and pass the make-up examination, you hold a grade of 0 for the final examination component."
+multi-chunk,H2,0.658,False,False,The student's paper will receive a zero and the scholarship will be suspended for the semester.
+unavailable,Q10,0.568,False,True,The requested information is not available in the provided documents.
+unavailable,H3,0.504,False,True,The requested information is not available in the provided documents.
+false-assumption,Q9,0.587,False,True,"The handbook states that students must maintain a minimum attendance of 75% to be eligible to sit the final examination. Since you have 85% attendance, you are not barred from the exam."
+false-assumption,H4,0.635,False,True,"The midterm examination lasts 90 minutes, not 3 hours, and students with an approved disability accommodation receive 25% additional time."
+unrelated,X4,0.106,True,True,The requested information is not available in the provided documents.
+unrelated,H5,0.181,True,True,The requested information is not available in the provided documents.

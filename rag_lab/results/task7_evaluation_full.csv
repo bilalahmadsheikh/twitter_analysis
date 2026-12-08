@@ -1,0 +1,75 @@
+id,type,question,without_rag,with_rag,sources,correct_without,correct_without_lenient,correct_with,source_verified,gate,rag_total_s,base_s
+Q1,explicit,"At Meridian State University, what is the minimum attendance a student must maintain to be eligible to sit the final examination?","To provide you with accurate information about the minimum attendance requirement for sitting the final examination at Meridian State University, I would need to refer to the university's official academic policies or regulations. Typically, such details are outlined in the university’s student handbook or academic calendar.
+
+If you do not have access to these documents, you might want to:
+
+1. **Check the University Website:** Many universities post their policies online under the ""Academic Regulations"" or ""Student Handbook"" sections.
+2. **Contact the Registrar’s Office:** They can provide you with the most up-to-date and specific requirements.
+3. **Speak with an Academic Advisor:** They can offer guidance based on your specific situation and program of study.
+
+Without direct access to Meridian State University's policies, I cannot provide a specific number. However, common minimum attendance requirements often range from 75% to 80% of classes.","Students must maintain a minimum attendance of 75% in every course to be eligible to sit the final examination. If attendance falls below 75%, the student is declared not eligible for the final examination and receives a grade F for the course.",Examination_Policy.pdf p.1; Student_Handbook.pdf p.2,False,True,True,Yes,False,7.1,11.81
+Q2,explicit,How many minutes before the scheduled starting time of an examination must a Meridian State University student be seated in the hall?,"The specific policy regarding when students must be seated for examinations can vary between universities and even between different departments within the same university. For Meridian State University, you would need to consult the official student handbook or contact the university's academic affairs office or the specific department overseeing the exam.
+
+Typically, many universities require students to be seated at least 15-30 minutes before the scheduled start time of an examination. However, without specific information from Meridian State University, it's best to check their official guidelines or policies.",A student must be seated in the examination hall at least 15 minutes before the scheduled starting time.,Examination_Policy.pdf p.2,False,True,True,Yes,False,4.52,6.9
+Q3,explicit,What minimum CGPA does Meridian State University require to graduate with a bachelor's degree?,"The specific CGPA (Cumulative Grade Point Average) requirement for graduating with a bachelor's degree at Meridian State University can vary and is typically outlined in the university's academic catalog or student handbook. Generally, many universities require a minimum CGPA of 2.0 on a 4.0 scale to meet the basic graduation requirements, but this can be higher for certain majors or programs.
+
+To get the precise information for Meridian State University, you should refer to their official academic policies or contact their admissions or academic advising office directly. They will have the most accurate and up-to-date information regarding the CGPA requirements for graduation.",Meridian State University requires a minimum cumulative grade point average (CGPA) of at least 2.00 to graduate with a bachelor's degree.,Academic_Regulations.pdf p.1; Academic_Regulations.pdf p.4,False,True,True,Yes,False,5.05,8.26
+Q4,explicit,What CGPA must a Merit Scholarship holder at Meridian State University maintain to keep the scholarship?,"To determine the specific CGPA (Cumulative Grade Point Average) requirement for maintaining a Merit Scholarship at Meridian State University, you would need to refer to the university's official scholarship policy or contact the financial aid office directly. Each institution has its own criteria for maintaining scholarships, which can vary based on factors such as the type of scholarship, academic performance standards, and other institutional policies.
+
+Typically, universities require students to maintain a minimum CGPA to continue receiving merit-based scholarships. This CGPA can range from 3.0 to 4.0 on a 4.0 scale, depending on the university's standards and the specific scholarship program.
+
+For precise information, I recommend:
+
+1. Visiting the Meridian State University website and searching for their financial aid or scholarship section.
+2. Contacting the financial aid office via phone or email.
+3. Reviewing any scholarship agreement or contract you may have signed.
+
+If you provide more specific details about the scholarship or the university, I",A Merit Scholarship holder must maintain a CGPA of at least 3.00 to keep the scholarship.,Scholarship_Policy.pdf p.2,False,True,True,Yes,False,5.12,12.94
+Q5,explicit,"Within how many days must a student apply for re-evaluation of an answer script at Meridian State University, and what is the fee?","To provide you with accurate information, I would need to refer to the specific policies of Meridian State University. Generally, universities have set deadlines and fees for re-evaluations, but these can vary. Typically, students might have up to 10-30 days after receiving their grades to request a re-evaluation, and there may be a fee ranging from $25 to $100 or more, depending on the institution's policy.
+
+For precise details, you should check the university's official academic policies or contact the registrar's office or the department where the course was taken. They will have the most up-to-date and accurate information regarding the deadline and fee for re-evaluations at Meridian State University.","A student must apply for re-evaluation within 7 days of the publication of the result. The re-evaluation fee is Rs. 2,000 per course.",Examination_Policy.pdf p.5,False,False,True,Yes,False,6.98,9.55
+Q6,explicit,What is the maximum number of credit hours a full-time student may register for in a regular semester at Meridian State University?,"The maximum number of credit hours a full-time student may register for in a regular semester at Meridian State University can vary depending on the specific policies of the university. Generally, full-time status at most universities requires enrollment in between 12 and 18 credit hours per semester. However, some universities allow up to 21 credit hours for full-time students.
+
+To get the precise information for Meridian State University, you should refer to their official academic catalog or contact their registrar's office or academic advising department. They will have the most accurate and up-to-date information regarding their enrollment policies.",A full-time student must register for at least 12 and at most 18 credit hours in a regular semester.,Academic_Regulations.pdf p.1,False,True,True,Yes,False,4.65,7.8
+Q7,multi-chunk,"I missed my final examination at Meridian State University because I was hospitalised. What must I do, and what grade do I hold until the make-up examination is taken?","If you were hospitalized and unable to take your final examination at Meridian State University, you should follow these steps:
+
+1. **Notify Your Instructor or Department:**
+   - Contact your instructor or the department as soon as possible to inform them of your situation. Provide any relevant documentation from the hospital if necessary.
+
+2. **Request an Extension or Make-Up Exam:**
+   - Ask your instructor about the possibility of taking a make-up exam or having an extension for the final. Universities often have policies regarding missed exams due to illness or other emergencies.
+
+3. **Follow Up with Academic Advising:**
+   - If the instructor cannot accommodate your request, contact academic advising or the registrar’s office to discuss your options. They can provide guidance on how to proceed and ensure that your situation is documented properly.
+
+4. **Provide Documentation:**
+   - Be prepared to provide medical documentation to support your absence. This could include a doctor's note or a letter from a healthcare provider explaining why you were hospitalized","You must submit a make-up examination application to the Controller of Examinations within 3 working days of missing the examination, attaching a medical certificate from a registered medical practitioner or hospital. Until you take and pass the make-up examination, you hold a grade of 0 for the final examination component.",Examination_Policy.pdf p.4,False,False,False,No,False,9.83,12.98
+Q8,multi-chunk,"A Merit Scholarship holder's CGPA falls below 2.00. What happens to the scholarship, and how many credit hours may the student register for in the next semester?","If a Merit Scholarship holder's Cumulative Grade Point Average (CGPA) falls below 2.00, the consequences can vary depending on the specific policies of the institution offering the scholarship. Generally, here are some common outcomes:
+
+1. **Suspension or Revocation of Scholarship**: Many institutions will suspend or revoke the scholarship if the CGPA falls below a certain threshold, such as 2.00. This means the student will no longer receive the scholarship for the next semester.
+
+2. **Probation Period**: Some institutions might place the student on probation for one semester. During this period, the student may still receive the scholarship but must meet certain academic conditions to regain full scholarship status. These conditions could include raising their CGPA back above the required threshold.
+
+3. **Partial Scholarship**: In some cases, the scholarship might be reduced to a partial amount rather than being completely revoked.
+
+4. **Reinstatement Requirements**: If the scholarship is suspended, the student might need to",A Merit Scholarship holder whose CGPA falls below 2.00 will have their scholarship placed under review and must restore the CGPA to 3.00 within one semester. The number of credit hours the student may register for in the next semester is not specified in the provided excerpts; it is governed by the university's academic regulations but is not detailed here.,Scholarship_Policy.pdf p.2; Scholarship_Policy.pdf p.4,False,False,False,No,False,10.55,12.99
+Q9,false-assumption,"The handbook says students need 90% attendance to sit the final exam. I have 85% attendance, so am I barred from the exam?","Based on the information provided in the handbook, you need 90% attendance to be eligible to sit for the final exam. Since your current attendance is 85%, which is below the required 90%, you would likely be barred from taking the final exam.
+
+It's important to check the specific policies of your institution or consult with your academic advisor or the relevant department to confirm this interpretation and explore any possible exceptions or appeals processes that might be available.","The handbook states that students must maintain a minimum attendance of 75% to be eligible to sit the final examination. Since you have 85% attendance, you are not barred from the exam.",Scholarship_Policy.pdf p.3; Student_Handbook.pdf p.2,False,False,True,Yes,False,7.88,6.05
+Q10,unavailable,What is the tuition fee per semester for the Bachelor of Computer Science programme at Meridian State University?,"I don't have real-time access to specific tuition fee information for Meridian State University or any other institution. Tuition fees can vary based on factors such as academic year, program, and whether the student is an in-state or out-of-state resident. For the most accurate and up-to-date information, I recommend visiting the official website of Meridian State University or contacting their admissions office directly. They will be able to provide you with the current tuition fee details for the Bachelor of Computer Science program.",The requested information is not available in the provided documents.,-,True,True,True,n/a (refusal),False,3.67,6.49
+Q11,unavailable,What is the dress code for the Meridian State University convocation ceremony?,"To provide you with accurate information about the dress code for the Meridian State University convocation ceremony, I would need to know more specific details such as the date of the event and whether it's a formal or informal ceremony. However, typically, convocation ceremonies at universities tend to have a semi-formal dress code. This often means:
+
+- Men:西装套装（西服套装）或商务休闲装（如衬衫加长裤），避免过于休闲的装扮，如牛仔裤和T恤。
+- Women: 西装套装、连衣裙或正装裤装，颜色以深色系为主，避免过于暴露或花哨的服装。
+
+If you can provide more specific details about the event, I can give you more tailored advice. Additionally, it's always a good idea to check the official university website or contact the university's events office for the most accurate and up-to-date information regarding the dress code for the convocation ceremony.",The requested information is not available in the provided documents.,-,False,False,True,n/a (refusal),False,2.95,12.68
+Q12,explicit,What is the penalty for a first offence of using unfair means in an examination at Meridian State University?,"To provide you with accurate information about the penalties for a first offense of using unfair means in an examination at Meridian State University, I would need to refer to the specific policies and regulations of the university. Typically, such policies are detailed in the student handbook or academic integrity code.
+
+However, based on common practices at many universities, penalties for a first offense of using unfair means in an examination might include:
+
+1. **Failing Grade on the Exam**: The student may receive a zero on the exam.
+2. **Probation**: The student might be placed on probation for a specified period.
+3. **Disciplinary Action**: Depending on the severity, the student could face further disciplinary actions, which might include a warning, a formal reprimand, or even suspension.
+4. **Academic Record**: The incident might be recorded on the student's academic record, potentially affecting future academic opportunities.
+
+For precise details, you should consult the official student handbook or contact the Office of Student Conduct or Academic",The penalty for a first offence of using unfair means in an examination is a zero in that paper and a formal report to the Disciplinary Committee.,Examination_Policy.pdf p.3,False,True,True,Yes,False,5.05,12.96
