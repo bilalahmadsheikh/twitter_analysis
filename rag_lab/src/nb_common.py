@@ -144,11 +144,11 @@ def chat(messages, max_new_tokens=200):
 print("stub models ready")'''
 
 PIPELINE = r'''# ------------------------------------------------------------------ 1. load PDFs (Task 2)
-FOOTER_RE = re.compile(r"^Meridian State University \|[^\n]*?Page \d+\s*\n?")
+FOOTER_RE = re.compile(r"^\s*Meridian State University \|.*? Page \d+\s")
 
 def clean_text(t):
-    t = FOOTER_RE.sub("", t)               # remove the repeated running header/footer line
-    return re.sub(r"\s+", " ", t).strip()  # collapse line breaks and repeated spaces
+    t = re.sub(r"\s+", " ", t).strip()                 # collapse line breaks and repeated spaces
+    return FOOTER_RE.sub("", t, count=1).strip()       # remove the running header/footer line ("<university> | <title> Page n")
 
 def load_pdfs(pdf_dir, names=None):
     """Extract text page by page from every PDF. Returns one record per page: document, page, text."""

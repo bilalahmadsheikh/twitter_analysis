@@ -313,7 +313,7 @@ for a in ax: a.set_xticks([1, 3, 5]); a.set_xlabel("k")
 plt.tight_layout(); plt.savefig(FIG_DIR / "task4_topk_sweep.png", dpi=110); plt.show()'''
 
 T4_PROBE_MD = """### Can retrieving more chunks reduce answer quality? A demonstration
-More chunks can only help when the extra chunks are *relevant*. When a question is **ambiguous or collides with near-duplicate facts** (our documents deliberately contain several attendance thresholds and several credit-hour limits), larger k pulls in the competing numbers and the LLM has to decide between them. The probe questions below are phrased in the way a student would naturally ask them, without the disambiguating words. The *answer to each probe* is listed in `PROBES`, and `judge()` checks that the correct value is stated and that the answer is not hijacked by a distractor (`must_not`)."""
+More chunks can only help when the extra chunks are *relevant*. When a question is **ambiguous or collides with near-duplicate facts** (our documents deliberately contain several attendance thresholds and several credit-hour limits), larger k pulls in the competing numbers and the LLM has to decide between them. The probe questions below are phrased in the way a student would naturally ask them, without the disambiguating words. Each probe stores the right value (`must`) and the competing values that other chunks contain (`must_not`). Two things are checked separately: does the answer **state the right value**, and does it stay **focused** (no competing value mentioned)?"""
 
 T4_PROBE_CODE = r'''PROBES = {
  "P1": dict(kind="answer", q="What is the minimum attendance requirement at Meridian State University?",
@@ -333,19 +333,23 @@ rows = []
 for pid, p in PROBES.items():
     for k in (1, 3, 5):
         r = rag_answer_basic(IX, p["q"], k)
-        rows.append(dict(id=pid, k=k, correct=int(judge(r["answer"], p)), answer=r["answer"],
-                         chunks=[(h["document"], h["page"]) for h in r["hits"]]))
+        states = all(re.search(m, r["answer"], re.I) for m in p["must"]); distract = any(re.search(m, r["answer"]) for m in p["must_not"])
+        rows.append(dict(id=pid, k=k, states_right_value=int(states), distractor_mentioned=int(distract), focused_correct=int(states and not distract),
+                         answer=r["answer"], chunks=[(h["document"], h["page"]) for h in r["hits"]]))
 probe = pd.DataFrame(rows)
 probe.to_csv(RES_DIR / "task4_probe_questions.csv", index=False)
-display(probe.pivot(index="id", columns="k", values="correct").rename_axis("probe correct? (1 = yes)"))
+for col, title in [("states_right_value", "answer states the right value (1 = yes)"), ("distractor_mentioned", "answer also mentions a competing value (1 = yes)"),
+                   ("focused_correct", "focused and correct: right value and no distractor (1 = yes)")]:
+    display(probe.pivot(index="id", columns="k", values=col).rename_axis(title))
 
-degraded = [pid for pid in PROBES if (probe[(probe.id == pid) & (probe.k < 5)].correct.max() == 1) and (probe[(probe.id == pid) & (probe.k == 5)].correct.iloc[0] == 0)]
-print("Probes where a smaller k was correct but k = 5 was not:", degraded or "none")
+def fc(pid, k): return int(probe[(probe.id == pid) & (probe.k == k)].focused_correct.iloc[0])
+degraded = [pid for pid in PROBES if max(fc(pid, 1), fc(pid, 3)) == 1 and fc(pid, 5) == 0]
+print("Probes that were focused and correct at k = 1 or 3 but lost quality at k = 5:", degraded or "none")
 for pid in (degraded or list(PROBES)[:2]):
     print("\n" + "=" * 100 + f"\n{pid}: {PROBES[pid]['q']}\n(note: {PROBES[pid]['note']})")
     for k in (1, 3, 5):
         row = probe[(probe.id == pid) & (probe.k == k)].iloc[0]
-        print(f"\n  k={k}  correct={bool(row.correct)}  chunks={row.chunks}\n  ANSWER: {textwrap.fill(row.answer, 105, subsequent_indent='          ')}")'''
+        print(f"\n  k={k}  right value: {bool(row.states_right_value)}  competing value mentioned: {bool(row.distractor_mentioned)}  chunks={row.chunks}\n  ANSWER: {textwrap.fill(row.answer, 105, subsequent_indent='          ')}")'''
 
 T4_ANALYSIS_PLACEHOLDER = "[[T4_ANALYSIS]]"
 
