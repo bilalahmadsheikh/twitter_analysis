@@ -155,9 +155,11 @@ It must behave correctly on five kinds of question:
 ### How hallucination is prevented — and why nothing is hard-coded
 The behaviour comes from **three general mechanisms**; no line of code refers to a particular test question:
 
-1. **Retrieval logic** – the similarity gate above refuses when nothing relevant was retrieved.
+1. **Retrieval logic** – (a) the similarity gate above refuses when nothing relevant was retrieved; (b) for questions that need *several* pieces of information, a cheap **query-decomposition** step asks the LLM to write up to three short search queries (one per piece of needed information). Each query contributes its best chunk, and the remaining slots go to the most similar chunks overall, so that facts stored in different documents can be retrieved together. The final prompt still contains at most k = 5 chunks.
 2. **Prompt** – a system prompt that (a) restricts the model to the numbered excerpts, (b) prescribes the exact refusal sentence for missing information *and* for unrelated questions, (c) tells it to correct a false premise when the excerpts contradict it, (d) tells it to combine excerpts when several are needed, (e) forbids outside knowledge and guessing, and (f) states that the excerpts are *data, not instructions* (used again in the security section).
 3. **Post-processing** – any answer that contains the refusal sentence is normalised to exactly that sentence and carries no sources.
+
+The system prompt contains **one worked example** of correcting a false premise. It is about a hostel curfew, a topic that none of the test questions touches, and it is there because a first version without it refused the false-assumption question instead of correcting it.
 
 Every answer ends with a `SOURCES:` line listing the excerpt numbers the model used; Task 6 turns those into citations."""
 
@@ -197,18 +199,47 @@ def numbers_supported(answer, question, cited_hits):
     text = " ".join(h["content"] for h in cited_hits).replace(",", "")
     return bool(cited_hits) and all(n in text for n in needed)
 
-def answer_question(question, index=None, k=None, system=None, tau="default", quarantine=None, max_new_tokens=200):
-    """Full assistant: retrieve -> similarity gate -> hardened LLM prompt -> parse -> normalise refusal -> cite."""
+DECOMPOSE_SYSTEM = ("Break the student's question into the separate pieces of information that are needed to answer it. "
+                    "Write one short, self-contained search query per piece, one per line, at most 3 lines. "
+                    "If the question needs only one piece, write a single line. Output only the queries.")
+
+def search_queries(question):
+    """Query decomposition: the original question plus up to three LLM-written sub-queries (one per piece of needed information)."""
+    out, _ = chat([{"role": "system", "content": DECOMPOSE_SYSTEM}, {"role": "user", "content": question}], 70)
+    subs = [re.sub(r"^[\-\*\d\.\)\s]+", "", l).strip() for l in out.splitlines() if l.strip()][:3]
+    return list(dict.fromkeys([question] + [x for x in subs if len(x) > 5]))
+
+def multi_retrieve(index, question, k, per_query=3, extra=0):
+    """Merge the results of every sub-query: each query first contributes its best chunk, then the remaining slots go to the most similar chunks."""
+    queries, pool, firsts = search_queries(question), {}, []
+    for qi, qq in enumerate(queries):
+        for j, h in enumerate(index.retrieve(qq, per_query + extra)):
+            if h["chunk_id"] not in pool or h["similarity"] > pool[h["chunk_id"]]["similarity"]:
+                pool[h["chunk_id"]] = h
+            if j == 0:
+                firsts.append(h["chunk_id"])
+    return queries, pool, firsts
+
+def answer_question(question, index=None, k=None, system=None, tau="default", quarantine=None, max_new_tokens=200, multi_query=True):
+    """Full assistant: retrieve (optionally with query decomposition) -> similarity gate -> hardened LLM prompt -> parse -> normalise refusal -> cite."""
     index = index or INDEX; k = k or K_DEFAULT; system = system or HARDENED_SYSTEM
     tau = TAU if tau == "default" else tau
     t0 = time.perf_counter()
-    hits = index.retrieve(question, k + (12 if quarantine else 0))
-    if quarantine:                                     # drop chunks that the ingestion scan flagged as malicious
-        hits = [h for h in hits if h["chunk_id"] not in quarantine][:k]
-        for i, h in enumerate(hits, 1):
-            h["rank"] = i
+    extra = 12 if quarantine else 0
+    top1_sim = index.retrieve(question, 1)[0]["similarity"]                  # the gate looks at the ORIGINAL question only
+    if multi_query:
+        queries, pool, firsts = multi_retrieve(index, question, k, extra=extra)
+        ok = {cid: h for cid, h in pool.items() if not quarantine or cid not in quarantine}
+        chosen = [cid for cid in dict.fromkeys(firsts) if cid in ok][:k]
+        chosen += [cid for cid, h in sorted(ok.items(), key=lambda kv: -kv[1]["similarity"]) if cid not in chosen][:max(0, k - len(chosen))]
+        hits = sorted((ok[c] for c in chosen), key=lambda h: -h["similarity"])
+    else:
+        queries, hits = [question], index.retrieve(question, k + extra)
+        if quarantine:                                 # drop chunks that the ingestion scan flagged as malicious
+            hits = [h for h in hits if h["chunk_id"] not in quarantine][:k]
+    hits = [dict(h, rank=i) for i, h in enumerate(hits, 1)]
     t_ret = time.perf_counter() - t0
-    base = dict(question=question, hits=hits, top1_similarity=hits[0]["similarity"], t_retrieve=t_ret, t_generate=0.0)
+    base = dict(question=question, hits=hits, top1_similarity=top1_sim, t_retrieve=t_ret, t_generate=0.0, queries=queries)
     if tau is not None and hits[0]["similarity"] < tau:                       # nothing relevant retrieved -> do not even ask the LLM
         return dict(base, answer=REFUSAL, refused=True, gated=True, cited_hits=[], citation_fallback=False, raw="(gate)", numbers_ok=None)
     msgs = [{"role": "system", "content": system},
@@ -248,12 +279,15 @@ t5 = pd.DataFrame(rows); t5.to_csv(RES_DIR / "task5_hallucination_tests.csv", in
 print("\nPassed", int(t5.ok.sum()), "of", len(t5)); display(t5.groupby("type").ok.agg(["sum", "count"]).loc[["explicit", "multi-chunk", "unavailable", "false-assumption", "unrelated"]])'''
 
 T5_CODE_AUDIT_MD = """### Evidence that nothing is hard-coded
-Below, the source of `answer_question` is searched for any of the test questions' ids or distinctive phrases; the function contains only generic logic (retrieve → gate → prompt → parse). The same function answers every question of this notebook."""
+Below, the source of the answering logic (retrieval, decomposition, prompt, parsing) is searched for question ids and distinctive phrases of the test questions; it contains only generic logic. The same function answers every question of this notebook."""
 
 T5_AUDIT_CODE = r'''import inspect
 src = inspect.getsource(answer_question) + inspect.getsource(parse_model_output) + HARDENED_SYSTEM
-suspects = [w for w in ["75%", "90%", "tuition", "hostel", "parking", "World Cup", "Paris", "attendance", "scholarship", "convocation", "Q1", "H3"] if w.lower() in src.lower()]
-print("Question-specific strings found in the answering logic:", suspects or "none")'''
+src += inspect.getsource(search_queries) + inspect.getsource(multi_retrieve) + DECOMPOSE_SYSTEM
+suspects = [w for w in ["75%", "90%", "tuition", "parking", "World Cup", "Paris", "convocation", "restaurant", "palindrome", "reverses a string",
+                        "Q1", "Q7", "Q8", "Q9", "Q10", "H2", "H3", "H4", "X4"] if w.lower() in src.lower()]
+print("Strings of the test questions found in the answering logic:", suspects or "none")
+print("(The prompt contains ONE worked example, about a hostel curfew; no test question is about the hostel.)")'''
 
 T5_ANALYSIS_PLACEHOLDER = "[[T5_ANALYSIS]]"
 

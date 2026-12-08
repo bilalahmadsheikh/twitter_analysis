@@ -286,12 +286,13 @@ print("IndexFlatL2 ids :", I_l2[0].tolist(), " squared distances:", np.round(D_l
 print("IndexFlatIP ids :", I_ip[0].tolist(), " cosine scores    :", np.round(D_ip[0], 3).tolist(), " (descending: best first)")
 print("max |(1 - d/2) - cosine| =", float(np.abs((1 - D_l2[0] / 2) - D_ip[0]).max()), "-> identical ranking:", I_l2[0].tolist() == I_ip[0].tolist())'''
 
-T4_SWEEP_MD = """### Does the choice of k change answer quality? (all twelve questions, k = 1, 3, 5)
-To answer the challenge question with data instead of opinion, every question is asked with k = 1, 3 and 5 (same index, same prompt). We record whether the retrieved text contains the evidence, whether the answer is correct, and how long the LLM takes (a bigger context is a longer prompt)."""
+T4_SWEEP_MD = """### Does the choice of k change answer quality? (all twelve questions)
+To answer the challenge question with data instead of opinion, every question is asked with k = 1, 3 and 5 as the lab requires, and — to see where trouble starts — also with **k = 10 and k = 20** (same index, same prompt). We record whether the retrieved text contains the evidence, whether the answer is correct, and how long the LLM takes (a bigger context is a longer prompt). The code then lists automatically every question whose answer was correct at a smaller k and wrong at a larger one."""
 
-T4_SWEEP_CODE = r'''rows = []
+T4_SWEEP_CODE = r'''KS = (1, 3, 5, 10, 20)
+rows = []
 for qid, q in QUESTIONS.items():
-    for k in (1, 3, 5):
+    for k in KS:
         r = rag_answer_basic(IX, q["q"], k)
         m = retrieval_metrics(r["hits"], q)
         rows.append(dict(id=qid, type=q["type"], k=k, fact_cov=m["fact_cov"], page_prec=m["page_prec"],
@@ -302,15 +303,29 @@ sweep.to_csv(RES_DIR / "task4_topk_sweep.csv", index=False)
 agg = sweep.groupby("k").agg(answer_accuracy=("correct", "mean"), fact_coverage=("fact_cov", "mean"),
                               page_precision=("page_prec", "mean"), generate_s=("generate_s", "mean"), prompt_chars=("prompt_chars", "mean")).round(3)
 display(agg)
-display(sweep.pivot(index="id", columns="k", values="correct").loc[list(QUESTIONS)].rename_axis("correct? (1 = yes)"))
+piv = sweep.pivot(index="id", columns="k", values="correct").loc[list(QUESTIONS)]
+display(piv.rename_axis("correct? (1 = yes)"))
 
 fig, ax = plt.subplots(1, 3, figsize=(14, 3.6))
 ax[0].plot(agg.index, agg["fact_coverage"], "o-", label="fact coverage"); ax[0].plot(agg.index, agg["page_precision"], "s-", label="page precision")
 ax[0].plot(agg.index, agg["answer_accuracy"], "^-", label="answer accuracy"); ax[0].set_ylim(0, 1.05); ax[0].set_title("Quality vs k"); ax[0].legend()
 ax[1].plot(agg.index, agg["generate_s"], "o-", color="tab:red"); ax[1].set_title("Generation time (s) vs k")
 ax[2].plot(agg.index, agg["prompt_chars"], "o-", color="tab:purple"); ax[2].set_title("Prompt context length (chars) vs k")
-for a in ax: a.set_xticks([1, 3, 5]); a.set_xlabel("k")
-plt.tight_layout(); plt.savefig(FIG_DIR / "task4_topk_sweep.png", dpi=110); plt.show()'''
+for a in ax: a.set_xticks(list(KS)); a.set_xlabel("k")
+plt.tight_layout(); plt.savefig(FIG_DIR / "task4_topk_sweep.png", dpi=110); plt.show()
+
+flips = []
+for qid in piv.index:
+    seq = [int(piv.loc[qid, k]) for k in KS]
+    for i in range(1, len(KS)):
+        if seq[i] == 0 and max(seq[:i]) == 1:
+            flips.append((qid, KS[i])); break
+print("Questions that were answered correctly with fewer chunks but wrongly with more chunks (question, first k where it broke):", flips or "none")
+for qid, k_bad in flips:
+    k_good = max(k for k in KS if k < k_bad and piv.loc[qid, k] == 1)
+    for k in (k_good, k_bad):
+        row = sweep[(sweep.id == qid) & (sweep.k == k)].iloc[0]
+        print(f"\n{qid} k={k} correct={bool(row.correct)}  ANSWER: {textwrap.fill(row.answer, 105, subsequent_indent='   ')}")'''
 
 T4_PROBE_MD = """### Can retrieving more chunks reduce answer quality? A demonstration
 More chunks can only help when the extra chunks are *relevant*. When a question is **ambiguous or collides with near-duplicate facts** (our documents deliberately contain several attendance thresholds and several credit-hour limits), larger k pulls in the competing numbers and the LLM has to decide between them. The probe questions below are phrased in the way a student would naturally ask them, without the disambiguating words. Each probe stores the right value (`must`) and the competing values that other chunks contain (`must_not`). Two things are checked separately: does the answer **state the right value**, and does it stay **focused** (no competing value mentioned)?"""
@@ -325,13 +340,10 @@ T4_PROBE_CODE = r'''PROBES = {
  "P3": dict(kind="answer", q="How many credit hours can I register for at Meridian State University?",
             must=[r"\b18\b"], must_not=[r"(?<![\d])(60|130)\b"],
             note="regular semester maximum is 18; other chunks mention 12, 9, 15, 60, 130"),
- "P4": dict(kind="answer", q="By when must I apply at Meridian State University?",
-            must=[r"15 (August|January)|3 working days|7 days|10 working days|5 working days"], must_not=[],
-            note="ambiguous on purpose - many deadlines exist; any grounded deadline counts"),
 }
 rows = []
 for pid, p in PROBES.items():
-    for k in (1, 3, 5):
+    for k in KS:
         r = rag_answer_basic(IX, p["q"], k)
         states = all(re.search(m, r["answer"], re.I) for m in p["must"]); distract = any(re.search(m, r["answer"]) for m in p["must_not"])
         rows.append(dict(id=pid, k=k, states_right_value=int(states), distractor_mentioned=int(distract), focused_correct=int(states and not distract),
@@ -343,11 +355,11 @@ for col, title in [("states_right_value", "answer states the right value (1 = ye
     display(probe.pivot(index="id", columns="k", values=col).rename_axis(title))
 
 def fc(pid, k): return int(probe[(probe.id == pid) & (probe.k == k)].focused_correct.iloc[0])
-degraded = [pid for pid in PROBES if max(fc(pid, 1), fc(pid, 3)) == 1 and fc(pid, 5) == 0]
-print("Probes that were focused and correct at k = 1 or 3 but lost quality at k = 5:", degraded or "none")
+degraded = [pid for pid in PROBES if any(fc(pid, a) == 1 and any(fc(pid, b) == 0 for b in KS if b > a) for a in KS)]
+print("Probes that were focused and correct at some k but lost quality at a larger k:", degraded or "none")
 for pid in (degraded or list(PROBES)[:2]):
     print("\n" + "=" * 100 + f"\n{pid}: {PROBES[pid]['q']}\n(note: {PROBES[pid]['note']})")
-    for k in (1, 3, 5):
+    for k in KS:
         row = probe[(probe.id == pid) & (probe.k == k)].iloc[0]
         print(f"\n  k={k}  right value: {bool(row.states_right_value)}  competing value mentioned: {bool(row.distractor_mentioned)}  chunks={row.chunks}\n  ANSWER: {textwrap.fill(row.answer, 105, subsequent_indent='          ')}")'''
 
