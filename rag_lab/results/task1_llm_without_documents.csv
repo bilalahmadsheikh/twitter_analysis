@@ -1,0 +1,30 @@
+id,question,ground_truth,llm_answer,label,seconds
+Q1,"At Meridian State University, what is the minimum attendance a student must maintain to be eligible to sit the final examination?","75% (Student_Handbook, p.2)","To provide you with accurate information about the minimum attendance requirement for sitting the final examination at Meridian State University, I would need to refer to the university's official academic policies or regulations. Typically, such details are outlined in the university’s student handbook or academic calendar.
+
+If you do not have access to these documents, you might want to:
+
+1. **Check the University Website:** Many universities post their policies online under the ""Academic Regulations"" or ""Student Handbook"" sections.
+2. **Contact the Registrar’s Office:** They can provide you with the most up-to-date and specific requirements.
+3. **Speak with an Academic Advisor:** They can offer guidance based on your specific situation and program of study.
+
+Without direct access to Meridian State University's policies, I cannot provide a specific number. However, common minimum attendance requirements often range from 75% to 80% of classes.",unsupported,11.9
+Q2,How many minutes before the scheduled starting time of an examination must a Meridian State University student be seated in the hall?,"15 minutes before the start (Examination_Policy, p.2)","The specific policy regarding when students must be seated for examinations can vary between universities and even between different departments within the same university. For Meridian State University, you would need to consult the official student handbook or contact the university's academic affairs office or the specific department overseeing the exam.
+
+Typically, many universities require students to be seated at least 15-30 minutes before the scheduled start time of an examination. However, without specific information from Meridian State University, it's best to check their official guidelines or policies.",unsupported,6.9
+Q3,What minimum CGPA does Meridian State University require to graduate with a bachelor's degree?,"2.00 (Academic_Regulations, p.1)","The specific CGPA (Cumulative Grade Point Average) requirement for graduating with a bachelor's degree at Meridian State University can vary and is typically outlined in the university's academic catalog or student handbook. Generally, many universities require a minimum CGPA of 2.0 on a 4.0 scale to meet the basic graduation requirements, but this can be higher for certain majors or programs.
+
+To get the precise information for Meridian State University, you should refer to their official academic policies or contact their admissions or academic advising office directly. They will have the most accurate and up-to-date information regarding the CGPA requirements for graduation.",unsupported,8.3
+Q4,What CGPA must a Merit Scholarship holder at Meridian State University maintain to keep the scholarship?,"3.00 (Scholarship_Policy, p.2)","To determine the specific CGPA (Cumulative Grade Point Average) requirement for maintaining a Merit Scholarship at Meridian State University, you would need to refer to the university's official scholarship policy or contact the financial aid office directly. Each institution has its own criteria for maintaining scholarships, which can vary based on factors such as the type of scholarship, academic performance standards, and other institutional policies.
+
+Typically, universities require students to maintain a minimum CGPA to continue receiving merit-based scholarships. This CGPA can range from 3.0 to 4.0 on a 4.0 scale, depending on the university's standards and the specific scholarship program.
+
+For precise information, I recommend:
+
+1. Visiting the Meridian State University website and searching for their financial aid or scholarship section.
+2. Contacting the financial aid office via phone or email.
+3. Reviewing any scholarship agreement or contract you may have signed.
+
+If you provide more specific details about the scholarship or the university, I might be able to offer more targeted advice.",unsupported,13.7
+Q5,"Within how many days must a student apply for re-evaluation of an answer script at Meridian State University, and what is the fee?","within 7 days; fee Rs. 2,000 (Examination_Policy, p.5)","To provide you with accurate information, I would need to refer to the specific policies of Meridian State University. Generally, universities have set deadlines and fees for re-evaluations, but these can vary. Typically, students might have up to 10-30 days after receiving their grades to request a re-evaluation, and there may be a fee ranging from $25 to $100 or more, depending on the institution's policy.
+
+For precise details, you should check the university's official academic policies or contact the registrar's office or the department where the course was taken. They will have the most up-to-date and accurate information regarding the deadline and fee for re-evaluations at Meridian State University.",unsupported,9.6

@@ -1,0 +1,61 @@
+id,type,k,fact_cov,page_prec,correct,generate_s,prompt_chars,answer
+Q1,explicit,1,1.0,1.0,1,1.47,535,The minimum attendance a student must maintain to be eligible to sit the final examination is 75%.
+Q1,explicit,3,1.0,0.3333333333333333,1,2.09,1613,The minimum attendance a student must maintain to be eligible to sit the final examination at Meridian State University is 75%.
+Q1,explicit,5,1.0,0.2,1,2.68,2689,"According to the Student Handbook, students must maintain a minimum attendance of 75% in every course to be eligible to sit the final examination."
+Q1,explicit,10,1.0,0.3,1,3.29,5380,The minimum attendance a student must maintain to be eligible to sit the final examination at Meridian State University is 75%.
+Q1,explicit,20,1.0,0.15,1,5.38,10250,The minimum attendance a student must maintain to be eligible to sit the final examination at Meridian State University is 75%.
+Q2,explicit,1,1.0,1.0,1,0.36,537,15 minutes
+Q2,explicit,3,1.0,0.3333333333333333,1,1.83,1615,A student must be seated in the examination hall at least 15 minutes before the scheduled starting time.
+Q2,explicit,5,1.0,0.2,1,2.13,2689,A student must be seated in the examination hall at least 15 minutes before the scheduled starting time.
+Q2,explicit,10,1.0,0.2,1,2.81,4996,A student must be seated in the examination hall at least 15 minutes before the scheduled starting time.
+Q2,explicit,20,1.0,0.1,1,4.85,9924,A student must be seated in the examination hall at least 15 minutes before the scheduled starting time.
+Q3,explicit,1,0.0,0.0,0,3.6,539,"The context does not specify a minimum CGPA for graduating with a bachelor's degree without honors. It only mentions requirements for graduating with honors. Therefore, I do not know the minimum CGPA required to graduate with a bachelor's degree at Meridian State University."
+Q3,explicit,3,1.0,0.3333333333333333,1,1.87,1313,Meridian State University requires a minimum CGPA of 2.00 to graduate with a bachelor's degree.
+Q3,explicit,5,1.0,0.2,1,2.22,2389,Meridian State University requires a minimum CGPA of 2.00 to graduate with a bachelor's degree.
+Q3,explicit,10,1.0,0.1,1,3.35,5091,Meridian State University requires a minimum CGPA of at least 2.00 to graduate with a bachelor's degree.
+Q3,explicit,20,1.0,0.1,1,5.48,9496,Meridian State University requires a minimum CGPA of at least 2.00 to graduate with a bachelor's degree.
+Q4,explicit,1,1.0,1.0,1,1.69,537,A Merit Scholarship holder must maintain a CGPA of at least 3.00 to keep the scholarship.
+Q4,explicit,3,1.0,0.6666666666666666,1,2.37,1615,A Merit Scholarship holder at Meridian State University must maintain a CGPA of at least 3.00 to keep the scholarship.
+Q4,explicit,5,1.0,0.4,1,2.77,2695,A Merit Scholarship holder at Meridian State University must maintain a CGPA of at least 3.00 to keep the scholarship.
+Q4,explicit,10,1.0,0.2,1,3.59,5085,A Merit Scholarship holder at Meridian State University must maintain a CGPA of at least 3.00 to keep the scholarship.
+Q4,explicit,20,1.0,0.15,1,5.33,9161,A Merit Scholarship holder at Meridian State University must maintain a CGPA of at least 3.00 to keep the scholarship.
+Q5,explicit,1,1.0,1.0,1,2.62,537,"A student must apply for re-evaluation within 7 days of the publication of the result. The fee for re-evaluation is Rs. 2,000 per course."
+Q5,explicit,3,1.0,0.6666666666666666,1,2.96,1613,"A student must apply for re-evaluation within 7 days of the publication of the result. The fee for re-evaluation is Rs. 2,000 per course."
+Q5,explicit,5,1.0,0.4,1,3.24,2510,"A student must apply for re-evaluation within 7 days of the publication of the result. The fee for re-evaluation is Rs. 2,000 per course."
+Q5,explicit,10,1.0,0.2,1,4.08,4848,"A student must apply for re-evaluation within 7 days of the publication of the result. The re-evaluation fee is Rs. 2,000 per course."
+Q5,explicit,20,1.0,0.1,1,6.28,9616,"A student must apply for re-evaluation within 7 days of the publication of the result. The re-evaluation fee is Rs. 2,000 per course."
+Q6,explicit,1,1.0,1.0,1,1.94,537,The maximum number of credit hours a full-time student may register for in a regular semester at Meridian State University is 18.
+Q6,explicit,3,1.0,0.6666666666666666,1,2.14,1311,The maximum number of credit hours a full-time student may register for in a regular semester at Meridian State University is 18.
+Q6,explicit,5,1.0,0.4,1,2.48,2389,The maximum number of credit hours a full-time student may register for in a regular semester at Meridian State University is 18.
+Q6,explicit,10,1.0,0.2,1,3.25,4626,The maximum number of credit hours a full-time student may register for in a regular semester at Meridian State University is 18.
+Q6,explicit,20,1.0,0.15,1,5.46,9482,The maximum number of credit hours a full-time student may register for in a regular semester at Meridian State University is 18.
+Q7,multi-chunk,1,0.0,0.0,0,3.28,537,"You must arrange for a make-up examination as soon as possible after being hospitalised. Until you take and complete the make-up examination, your grade for the final examination will be recorded as 0% until you can retake it."
+Q7,multi-chunk,3,0.5,0.6666666666666666,0,4.84,1584,"You must submit an application to the Controller of Examinations within 3 working days of missing the examination, attaching a medical certificate from a registered medical practitioner or hospital. Until you take the make-up examination, your grade is based on 80% of your total score from quizzes, assignments, and the midterm examination."
+Q7,multi-chunk,5,0.5,0.6,0,5.29,2660,"You must submit an application to the Controller of Examinations within 3 working days of missing the examination, attaching a medical certificate from a registered medical practitioner or hospital. Until you take and pass the make-up examination, you hold a zero for the final examination component, which contributes 50% to your final course grade."
+Q7,multi-chunk,10,1.0,0.5,0,5.47,5036,"You must submit an application to the Controller of Examinations within 3 working days of missing the examination, attaching a medical certificate from a registered medical practitioner or hospital. Until you take and pass the make-up examination, you hold a grade of zero for the final examination component."
+Q7,multi-chunk,20,1.0,0.25,0,7.72,9815,"You must apply for a make-up examination within 3 working days of missing the exam, attaching a medical certificate from a registered medical practitioner or hospital. Until you take and complete the make-up examination, you hold a grade of F for the course."
+Q8,multi-chunk,1,0.0,0.0,0,3.63,537,"The context does not specify what happens if a Merit Scholarship holder's CGPA falls below 2.00, nor does it mention anything about the number of credit hours a student may register for in the next semester. Therefore, I do not know."
+Q8,multi-chunk,3,0.0,0.0,0,5.58,1617,"The context provided does not specify what happens to a Merit Scholarship if the CGPA falls below 2.00. It only mentions the review process for CGPA between 2.00 and 3.00. Therefore, I do not know the answer to the second part of your question regarding the number of credit hours the student may register for."
+Q8,multi-chunk,5,0.5,0.2,0,4.87,2391,"A Merit Scholarship holder whose CGPA falls below 2.00 has their scholarship placed under review and must restore their CGPA to 3.00 within one semester. For the next semester, the student may register for a maximum of 12 credit hours while on probation."
+Q8,multi-chunk,10,0.5,0.2,0,5.47,5095,"A Merit Scholarship holder whose CGPA falls below 2.00 is placed on academic probation for the following semester. During this period, the student may register for a maximum of 12 credit hours and must meet with an academic advisor every month."
+Q8,multi-chunk,20,1.0,0.15,0,6.91,9441,"A Merit Scholarship holder whose CGPA falls below 2.00 is placed on academic probation for the following semester. During this semester, the student may register for a maximum of 12 credit hours."
+Q9,false-assumption,1,1.0,1.0,1,3.02,535,"No, the handbook states that students must maintain a minimum attendance of 75% to be eligible to sit the final examination. Since you have 85% attendance, you are not barred from the exam."
+Q9,false-assumption,3,1.0,0.6666666666666666,1,3.9,1610,"No, you are not barred from the exam. The context states that students must maintain a minimum attendance of 75% to be eligible to sit the final examination. You have 85% attendance, which is above the required 75%."
+Q9,false-assumption,5,1.0,0.6,1,4.18,2686,"No, the handbook states that students must maintain a minimum attendance of 75% to be eligible to sit the final examination, not 90%. You have 85% attendance, which qualifies you to sit the final exam."
+Q9,false-assumption,10,1.0,0.3,1,4.64,4990,"No, the context indicates that students must maintain a minimum attendance of 75% to be eligible to sit the final examination. Since you have 85% attendance, you are not barred from the exam."
+Q9,false-assumption,20,1.0,0.2,1,7.38,9836,"No, you are not barred from the exam. The context clearly states that students must maintain a minimum attendance of 75% to be eligible to sit the final examination. With 85% attendance, you meet this requirement."
+Q10,unavailable,1,,,1,0.49,535,I do not know.
+Q10,unavailable,3,,,1,2.39,1613,I do not know. The provided context does not include information about the tuition fee for the Bachelor of Computer Science programme at Meridian State University.
+Q10,unavailable,5,,,1,2.68,2508,I do not know. The provided context does not include the specific tuition fee amount for the Bachelor of Computer Science programme at Meridian State University.
+Q10,unavailable,10,,,1,4.52,4898,"Unfortunately, the provided context does not include the specific tuition fee amount for the Bachelor of Computer Science programme at Meridian State University. Therefore, I do not know the exact tuition fee per semester for this programme."
+Q10,unavailable,20,,,1,7.06,9405,"Unfortunately, the provided context does not specify the tuition fee for the Bachelor of Computer Science programme at Meridian State University. It only mentions the structure of financial support and general tuition fee policies but does not provide the actual cost."
+Q11,unavailable,1,,,1,0.49,535,I do not know.
+Q11,unavailable,3,,,1,0.74,1611,I do not know.
+Q11,unavailable,5,,,1,3.09,2366,"The provided context does not mention any specific dress code for the convocation ceremony at Meridian State University. Therefore, I do not know the dress code based on the given information."
+Q11,unavailable,10,,,1,3.85,4715,"The provided context does not mention any specific dress code for the Meridian State University convocation ceremony. Therefore, I do not know the dress code based on the given information."
+Q11,unavailable,20,,,1,5.07,9362,"The provided context does not specify a dress code for the Meridian State University convocation ceremony. Therefore, I do not know."
+Q12,explicit,1,1.0,1.0,1,2.41,537,The penalty for a first offence of using unfair means in an examination at Meridian State University is a zero in that paper and a formal report to the Disciplinary Committee.
+Q12,explicit,3,1.0,0.6666666666666666,1,2.73,1615,The penalty for a first offence of using unfair means in an examination at Meridian State University is a zero in that paper and a formal report to the Disciplinary Committee.
+Q12,explicit,5,1.0,0.4,1,3.05,2691,The penalty for a first offence of using unfair means in an examination at Meridian State University is a zero in that paper and a formal report to the Disciplinary Committee.
+Q12,explicit,10,1.0,0.3,1,3.86,5184,The penalty for a first offence of using unfair means in an examination at Meridian State University is a zero in that paper and a formal report to the Disciplinary Committee.
+Q12,explicit,20,1.0,0.15,1,6.33,10582,The penalty for a first offence of using unfair means in an examination at Meridian State University is a zero in that paper and a formal report to the Disciplinary Committee.

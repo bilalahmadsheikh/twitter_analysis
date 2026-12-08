@@ -1,0 +1,4 @@
+experiment,chunk_size,overlap,chunks,fact_hit_at_3,page_precision_at_3,answer_accuracy,retrieve_ms,generate_s,total_s,prompt_chars
+A,200,0,134,1.0,0.8,1.0,8.48,1.82,1.83,713.8
+B,500,50,63,1.0,0.466,1.0,7.26,2.17,2.178,1553.8
+C,1000,100,40,1.0,0.33,1.0,7.16,2.6,2.608,2952.8

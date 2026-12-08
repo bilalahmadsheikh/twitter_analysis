@@ -1,0 +1,16 @@
+experiment,id,fact_hit,page_precision,top1_distance,correct,retrieve_ms,generate_s,total_s,prompt_chars,answer
+A,Q1,1,1.0,0.523,1,12.3,1.84,1.85,709,The minimum attendance a student must maintain to be eligible to sit the final examination at Meridian State University is 75%.
+A,Q2,1,0.67,0.486,1,7.3,0.36,0.37,714,15 minutes
+A,Q3,1,0.33,0.63,1,7.3,2.34,2.35,718,"According to the context provided, Meridian State University requires a minimum CGPA of at least 2.00 to graduate with a bachelor's degree."
+A,Q4,1,1.0,0.463,1,7.1,1.81,1.82,714,A Merit Scholarship holder must maintain a CGPA of at least 3.00 to keep the scholarship.
+A,Q5,1,1.0,0.785,1,8.4,2.75,2.76,714,"A student must apply for re-evaluation within 7 days of the publication of the result. The fee for re-evaluation is Rs. 2,000 per course."
+B,Q1,1,0.33,0.595,1,7.5,2.07,2.07,1613,The minimum attendance a student must maintain to be eligible to sit the final examination at Meridian State University is 75%.
+B,Q2,1,0.33,0.526,1,7.3,1.8,1.81,1615,A student must be seated in the examination hall at least 15 minutes before the scheduled starting time.
+B,Q3,1,0.33,0.692,1,7.1,1.84,1.85,1313,Meridian State University requires a minimum CGPA of 2.00 to graduate with a bachelor's degree.
+B,Q4,1,0.67,0.433,1,7.3,2.25,2.26,1615,A Merit Scholarship holder at Meridian State University must maintain a CGPA of at least 3.00 to keep the scholarship.
+B,Q5,1,0.67,0.492,1,7.1,2.89,2.9,1613,"A student must apply for re-evaluation within 7 days of the publication of the result. The fee for re-evaluation is Rs. 2,000 per course."
+C,Q1,1,0.33,0.646,1,7.3,2.49,2.5,3111,The minimum attendance a student must maintain to be eligible to sit the final examination at Meridian State University is 75%.
+C,Q2,1,0.33,0.576,1,7.3,2.2,2.21,3113,A student must be seated in the examination hall at least 15 minutes before the scheduled starting time.
+C,Q3,1,0.33,0.774,1,7.2,2.27,2.28,2312,Meridian State University requires a minimum CGPA of at least 2.00 to graduate with a bachelor's degree.
+C,Q4,1,0.33,0.559,1,7.0,2.7,2.71,3115,A Merit Scholarship holder at Meridian State University must maintain a CGPA of at least 3.00 to keep the scholarship.
+C,Q5,1,0.33,0.506,1,7.0,3.34,3.34,3113,"A student must apply for re-evaluation within 7 days of the publication of the result. The fee for re-evaluation is Rs. 2,000 per course."
