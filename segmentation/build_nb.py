@@ -114,6 +114,10 @@ for p in (OUT, FIG, OUT / "weights"): p.mkdir(parents=True, exist_ok=True)
 NUM_WORKERS = min(4, os.cpu_count() or 2)
 T0 = time.time()
 
+try:
+    get_ipython().run_line_magic("config", "InlineBackend.figure_formats = ['jpeg']")   # keep the .ipynb small
+    plt.rcParams["savefig.jpeg_quality"] = 80
+except Exception: pass
 def savefig(name):
     plt.savefig(FIG / f"{name}.png", dpi=130, bbox_inches="tight"); plt.show()
 
@@ -488,18 +492,19 @@ cmp.index.name = "architecture"; cmp.to_csv(OUT / "semantic_comparison.csv")
 print(f"All models: {EPOCHS_CMP} epochs, same recipe. mIoU / accuracies in %, VOC val (1,449 images, never used for selection).")
 display(cmp)
 
+MCOL = {n: f"C{k}" for k, n in enumerate(SEM_ARCHS)}          # one fixed colour per architecture
 fig, ax = plt.subplots(1, 3, figsize=(19, 4.6))
 for n, g in sem_hist.groupby("model", sort=False):
-    ax[0].plot(g.epoch, g.train_loss, marker=".", label=n); ax[1].plot(g.epoch, 100 * g.holdout_mIoU, marker=".", label=n)
+    ax[0].plot(g.epoch, g.train_loss, marker=".", label=n, c=MCOL[n]); ax[1].plot(g.epoch, 100 * g.holdout_mIoU, marker=".", label=n, c=MCOL[n])
 ax[0].set_title("Training loss"); ax[1].set_title("Hold-out mIoU (%)"); [a.set_xlabel("epoch") for a in ax[:2]]; ax[0].legend()
 for n, r in cmp.iterrows():
-    ax[2].scatter(r.FPS, r.mIoU, s=30 + 6 * r.params_M); ax[2].annotate(f"{n}\n{r.params_M:.0f}M, {r.GFLOPs:.0f} GFLOPs", (r.FPS, r.mIoU), fontsize=8)
+    ax[2].scatter(r.FPS, r.mIoU, s=30 + 6 * r.params_M, c=MCOL[n]); ax[2].annotate(f"{n}\n{r.params_M:.0f}M, {r.GFLOPs:.0f} GFLOPs", (r.FPS, r.mIoU), fontsize=8)
 ax[2].set_xlabel("FPS (512x512, T4, fp16)"); ax[2].set_ylabel("VOC val mIoU (%)"); ax[2].set_title("Accuracy vs speed (bubble = params)")
 plt.tight_layout(); savefig("04_semantic_curves_tradeoff")
 
 iou_tab = pd.DataFrame({k: 100 * v["iou"] for k, v in sem_results.items()}, index=VOC_CLASSES)[cmp.index]
 iou_tab.round(1).to_csv(OUT / "semantic_per_class_iou.csv")
-plt.figure(figsize=(18, 4.6)); iou_tab.plot.bar(ax=plt.gca(), width=0.85); plt.ylabel("IoU (%)")
+plt.figure(figsize=(18, 4.6)); iou_tab.plot.bar(ax=plt.gca(), width=0.85, color=[MCOL[n] for n in iou_tab.columns]); plt.ylabel("IoU (%)")
 plt.title("Per-class IoU on VOC val, all architectures"); plt.xticks(rotation=60); plt.legend(ncol=6); savefig("05_semantic_per_class")
 """)
 
