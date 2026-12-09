@@ -653,8 +653,9 @@ def coco_eval(res, split, iou_type="segm", quiet=True):
     return E
 
 def ap_summary(E):
-    s = E.stats; return {"AP": 100 * s[0], "AP50": 100 * s[1], "AP75": 100 * s[2], "AP_small": 100 * s[3], "AP_medium": 100 * s[4], "AP_large": 100 * s[5], "AR100": 100 * s[8]}
+    s = E.stats if E is not None else np.zeros(12); return {"AP": 100 * s[0], "AP50": 100 * s[1], "AP75": 100 * s[2], "AP_small": 100 * s[3], "AP_medium": 100 * s[4], "AP_large": 100 * s[5], "AR100": 100 * s[8]}
 def per_class_ap(E):
+    if E is None: return {c: 0.0 for c in VOC_CLASSES[1:]}
     p = E.eval["precision"][:, :, :, 0, -1]                     # [iou, recall, class]
     return {VOC_CLASSES[c]: 100 * float(np.mean(p[:, :, k][p[:, :, k] > -1])) if (p[:, :, k] > -1).any() else float("nan")
             for k, c in enumerate(E.params.catIds)}
@@ -766,9 +767,9 @@ print("\nYOLOv11m-seg, mask AP on VOC val:"); E_yo = coco_eval(yo_res, "val", "s
 E_mr_b, E_yo_b = coco_eval(mr_res, "val", "bbox"), coco_eval(yo_res, "val", "bbox")
 
 inst_cmp = pd.DataFrame({
-    "Mask R-CNN R50-FPN v2": {**{f"mask_{k}": v for k, v in ap_summary(E_mr).items()}, "box_AP": 100 * E_mr_b.stats[0],
+    "Mask R-CNN R50-FPN v2": {**{f"mask_{k}": v for k, v in ap_summary(E_mr).items()}, "box_AP": ap_summary(E_mr_b)["AP"],
                               "params_M": count_params(mrcnn), "FPS": mr_fps, "train_min": MRCNN_MIN},
-    "YOLOv11m-seg":          {**{f"mask_{k}": v for k, v in ap_summary(E_yo).items()}, "box_AP": 100 * E_yo_b.stats[0],
+    "YOLOv11m-seg":          {**{f"mask_{k}": v for k, v in ap_summary(E_yo).items()}, "box_AP": ap_summary(E_yo_b)["AP"],
                               "params_M": sum(p.numel() for p in yolo.model.parameters()) / 1e6, "FPS": yo_fps, "train_min": YOLO_MIN},
 }).T.round(2)
 inst_cmp.index.name = "model"; inst_cmp.to_csv(OUT / "instance_comparison.csv")
