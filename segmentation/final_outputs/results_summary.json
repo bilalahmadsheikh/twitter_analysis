@@ -1,0 +1,268 @@
+{
+  "student": {
+    "name": "Bilal Ahmad",
+    "reg_no": "2023162"
+  },
+  "dataset": {
+    "name": "Pascal VOC 2012",
+    "train": 1318,
+    "holdout": 146,
+    "val": 1449
+  },
+  "semantic": {
+    "comparison_epochs": 20,
+    "comparison": [
+      {
+        "architecture": "SegFormer",
+        "mIoU": 78.06,
+        "pixel_acc": 95.02,
+        "mean_acc": 87.18,
+        "holdout_mIoU": 75.47,
+        "params_M": 24.73,
+        "GFLOPs": 25.14,
+        "FPS": 41.27,
+        "train_min": 14.13
+      },
+      {
+        "architecture": "DeepLabV3+",
+        "mIoU": 67.7,
+        "pixel_acc": 92.27,
+        "mean_acc": 77.43,
+        "holdout_mIoU": 64.83,
+        "params_M": 26.68,
+        "GFLOPs": 36.65,
+        "FPS": 82.61,
+        "train_min": 11.44
+      },
+      {
+        "architecture": "FPN",
+        "mIoU": 64.84,
+        "pixel_acc": 91.12,
+        "mean_acc": 78.56,
+        "holdout_mIoU": 64.54,
+        "params_M": 26.12,
+        "GFLOPs": 31.19,
+        "FPS": 79.52,
+        "train_min": 10.93
+      },
+      {
+        "architecture": "DeepLabV3",
+        "mIoU": 67.07,
+        "pixel_acc": 92.15,
+        "mean_acc": 77.79,
+        "holdout_mIoU": 58.78,
+        "params_M": 39.64,
+        "GFLOPs": 163.58,
+        "FPS": 34.84,
+        "train_min": 23.7
+      },
+      {
+        "architecture": "U-Net",
+        "mIoU": 57.57,
+        "pixel_acc": 90.66,
+        "mean_acc": 69.17,
+        "holdout_mIoU": 52.82,
+        "params_M": 32.52,
+        "GFLOPs": 43.29,
+        "FPS": 62.26,
+        "train_min": 14.39
+      },
+      {
+        "architecture": "PSPNet",
+        "mIoU": 35.28,
+        "pixel_acc": 82.28,
+        "mean_acc": 45.52,
+        "holdout_mIoU": 31.39,
+        "params_M": 24.39,
+        "GFLOPs": 12.02,
+        "FPS": 165.76,
+        "train_min": 8.89
+      }
+    ],
+    "best_architecture": "SegFormer",
+    "final_epochs": 50,
+    "final": [
+      {
+        "index": "SegFormer (20 ep, comparison run)",
+        "mIoU": 78.06,
+        "pixel_acc": 95.02,
+        "mean_acc": 87.18
+      },
+      {
+        "index": "SegFormer (50 ep)",
+        "mIoU": 79.74,
+        "pixel_acc": 95.37,
+        "mean_acc": 87.46
+      },
+      {
+        "index": "SegFormer (50 ep) + TTA",
+        "mIoU": 80.12,
+        "pixel_acc": 95.47,
+        "mean_acc": 87.72
+      }
+    ],
+    "final_per_class_iou_tta": {
+      "background": 95.26,
+      "aeroplane": 92.75,
+      "bicycle": 74.01,
+      "bird": 88.54,
+      "boat": 79.86,
+      "bottle": 81.01,
+      "bus": 91.92,
+      "car": 87.92,
+      "cat": 92.65,
+      "chair": 35.45,
+      "cow": 90.34,
+      "diningtable": 62.11,
+      "dog": 87.78,
+      "horse": 86.0,
+      "motorbike": 84.94,
+      "person": 86.36,
+      "pottedplant": 62.54,
+      "sheep": 92.2,
+      "sofa": 51.36,
+      "train": 85.54,
+      "tvmonitor": 73.98
+    }
+  },
+  "instance": {
+    "comparison": [
+      {
+        "model": "Mask R-CNN R50-FPN v2",
+        "mask_AP": 46.9,
+        "mask_AP50": 70.76,
+        "mask_AP75": 51.59,
+        "mask_AP_small": 16.81,
+        "mask_AP_medium": 39.77,
+        "mask_AP_large": 56.57,
+        "mask_AR100": 56.38,
+        "box_AP": 53.59,
+        "params_M": 45.98,
+        "FPS": 18.43,
+        "train_min": 44.06
+      },
+      {
+        "model": "YOLOv11m-seg",
+        "mask_AP": 42.23,
+        "mask_AP50": 61.99,
+        "mask_AP75": 45.01,
+        "mask_AP_small": 11.43,
+        "mask_AP_medium": 34.12,
+        "mask_AP_large": 52.63,
+        "mask_AR100": 51.73,
+        "box_AP": 51.27,
+        "params_M": 22.37,
+        "FPS": 41.06,
+        "train_min": 59.32
+      }
+    ],
+    "best_model": "Mask R-CNN R50-FPN v2",
+    "per_class_mask_ap": [
+      {
+        "index": "aeroplane",
+        "Mask R-CNN": 48.4,
+        "YOLOv11m-seg": 54.1
+      },
+      {
+        "index": "bicycle",
+        "Mask R-CNN": 0.1,
+        "YOLOv11m-seg": 0.5
+      },
+      {
+        "index": "bird",
+        "Mask R-CNN": 57.3,
+        "YOLOv11m-seg": 51.4
+      },
+      {
+        "index": "boat",
+        "Mask R-CNN": 35.6,
+        "YOLOv11m-seg": 32.0
+      },
+      {
+        "index": "bottle",
+        "Mask R-CNN": 43.4,
+        "YOLOv11m-seg": 31.8
+      },
+      {
+        "index": "bus",
+        "Mask R-CNN": 73.9,
+        "YOLOv11m-seg": 69.3
+      },
+      {
+        "index": "car",
+        "Mask R-CNN": 52.6,
+        "YOLOv11m-seg": 46.2
+      },
+      {
+        "index": "cat",
+        "Mask R-CNN": 65.4,
+        "YOLOv11m-seg": 56.3
+      },
+      {
+        "index": "chair",
+        "Mask R-CNN": 12.5,
+        "YOLOv11m-seg": 11.1
+      },
+      {
+        "index": "cow",
+        "Mask R-CNN": 55.6,
+        "YOLOv11m-seg": 45.2
+      },
+      {
+        "index": "diningtable",
+        "Mask R-CNN": 41.5,
+        "YOLOv11m-seg": 35.8
+      },
+      {
+        "index": "dog",
+        "Mask R-CNN": 58.8,
+        "YOLOv11m-seg": 45.1
+      },
+      {
+        "index": "horse",
+        "Mask R-CNN": 46.9,
+        "YOLOv11m-seg": 46.5
+      },
+      {
+        "index": "motorbike",
+        "Mask R-CNN": 50.7,
+        "YOLOv11m-seg": 47.6
+      },
+      {
+        "index": "person",
+        "Mask R-CNN": 49.8,
+        "YOLOv11m-seg": 46.9
+      },
+      {
+        "index": "pottedplant",
+        "Mask R-CNN": 19.0,
+        "YOLOv11m-seg": 21.9
+      },
+      {
+        "index": "sheep",
+        "Mask R-CNN": 48.6,
+        "YOLOv11m-seg": 43.0
+      },
+      {
+        "index": "sofa",
+        "Mask R-CNN": 52.8,
+        "YOLOv11m-seg": 45.7
+      },
+      {
+        "index": "train",
+        "Mask R-CNN": 66.8,
+        "YOLOv11m-seg": 66.5
+      },
+      {
+        "index": "tvmonitor",
+        "Mask R-CNN": 58.4,
+        "YOLOv11m-seg": 47.8
+      }
+    ]
+  },
+  "runtime_min": 184.30091582536699,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ]
+}

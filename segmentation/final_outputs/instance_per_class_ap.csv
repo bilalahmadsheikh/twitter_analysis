@@ -1,0 +1,21 @@
+,Mask R-CNN,YOLOv11m-seg
+aeroplane,48.4,54.1
+bicycle,0.1,0.5
+bird,57.3,51.4
+boat,35.6,32.0
+bottle,43.4,31.8
+bus,73.9,69.3
+car,52.6,46.2
+cat,65.4,56.3
+chair,12.5,11.1
+cow,55.6,45.2
+diningtable,41.5,35.8
+dog,58.8,45.1
+horse,46.9,46.5
+motorbike,50.7,47.6
+person,49.8,46.9
+pottedplant,19.0,21.9
+sheep,48.6,43.0
+sofa,52.8,45.7
+train,66.8,66.5
+tvmonitor,58.4,47.8

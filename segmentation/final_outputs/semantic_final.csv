@@ -1,0 +1,4 @@
+,mIoU,pixel_acc,mean_acc
+"SegFormer (20 ep, comparison run)",78.06,95.02,87.18
+SegFormer (50 ep),79.74,95.37,87.46
+SegFormer (50 ep) + TTA,80.12,95.47,87.72
